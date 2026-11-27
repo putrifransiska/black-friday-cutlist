@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cutlist — Black Friday prices, checked</title>
+<meta name="description" content="Black Friday and Cyber Monday deals read at their store, with the list price each cut is measured against.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="head">
+  <h1>Cutlist</h1>
+  <p class="lede"><strong id="lede-count"></strong> Black Friday and Cyber Monday deals, each read at its store today and measured against the price its source prints. Nothing loads from anywhere else.</p>
+  <p class="provenance">Every price read at DealNews on <time id="checked-at">—</time>, and every card links to the store it names.</p>
+</header>
+
+<section class="stats" id="stats" aria-live="polite"></section>
+
+<form class="controls" id="controls" role="search">
+  <label class="field grow">Search
+    <input id="q" type="search" placeholder="headphones, oled, airpods, roborock" autocomplete="off">
+  </label>
+  <label class="field">Category
+    <select id="cat"><option value="">All categories</option></select>
+  </label>
+  <label class="field">Store
+    <select id="store"><option value="">All stores</option></select>
+  </label>
+  <label class="field">Discount
+    <select id="minoff">
+      <option value="0">Any discount</option>
+      <option value="20">20% or more</option>
+      <option value="30">30% or more</option>
+      <option value="40">40% or more</option>
+      <option value="50">50% or more</option>
+    </select>
+  </label>
+  <label class="field">Sort
+    <select id="sort">
+      <option value="off">Biggest discount</option>
+      <option value="save">Most dollars saved</option>
+      <option value="price">Lowest price</option>
+      <option value="store">Store, then discount</option>
+    </select>
+  </label>
+</form>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No deal matches those filters. Clear the search or lower the discount floor.</p>
+</main>
+
+<footer class="foot">
+  <p>A cut is only a deal if the price it is measured against is real: every usual price here is the list or regular price the source printed next to the sale price, and each card names the condition of the unit. Refurbished and open-box units are marked, because their cut says less about a new one.</p>
+  <p>Prices change fast. Check the store page before you buy.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
