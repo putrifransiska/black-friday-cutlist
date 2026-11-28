@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cutlist — Black Friday prices, checked</title>
-<meta name="description" content="Black Friday and Cyber Monday deals read at their store, with the list price each cut is measured against.">
+<meta name="description" content="Black Friday and Cyber Monday deals read at their store, each with its sale price, the usual price it is measured against, a check time and a verdict.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="head">
   <h1>Cutlist</h1>
-  <p class="lede"><strong id="lede-count"></strong> Black Friday and Cyber Monday deals, each read at its store today and measured against the price its source prints. Nothing loads from anywhere else.</p>
-  <p class="provenance">Every price read at DealNews on <time id="checked-at">—</time>, and every card links to the store it names.</p>
+  <p class="lede"><strong id="lede-count"></strong> Black Friday deals, each price read at its store and measured against its source's price.</p>
+  <p class="provenance">Every price read at DealNews between <time id="checked-at">—</time> on 28 November 2026, after the sale opened. A card never shows a product, a store or a price the source did not print.</p>
 </header>
 
 <section class="stats" id="stats" aria-live="polite"></section>
 
 <form class="controls" id="controls" role="search">
   <label class="field grow">Search
-    <input id="q" type="search" placeholder="headphones, oled, airpods, roborock" autocomplete="off">
+    <input id="q" type="search" placeholder="headphones, oled, airpods, roborock, dewalt" autocomplete="off">
   </label>
   <label class="field">Category
     <select id="cat"><option value="">All categories</option></select>
@@ -35,8 +35,12 @@
       <option value="50">50% or more</option>
     </select>
   </label>
+  <label class="field">Verdict
+    <select id="verdict"></select>
+  </label>
   <label class="field">Sort
     <select id="sort">
+      <option value="score">Best deal score</option>
       <option value="off">Biggest discount</option>
       <option value="save">Most dollars saved</option>
       <option value="price">Lowest price</option>
@@ -54,8 +58,8 @@
 </main>
 
 <footer class="foot">
-  <p>A cut is only a deal if the price it is measured against is real: every usual price here is the list or regular price the source printed next to the sale price, and each card names the condition of the unit. Refurbished and open-box units are marked, because their cut says less about a new one.</p>
-  <p>Prices change fast. Check the store page before you buy.</p>
+  <p><strong>How a cut is judged.</strong> Every usual price here is the price the source printed beside the sale price, and each card says which one: a maker's list price, the price a store was charging, or a coupon saving. The score is the same arithmetic on every card: 40 + cut × 0.5 + dollars saved ÷ 25 (max 15), −8 when the cut rests on a list price, −5 when a checkout code is needed, −6 when the unit is not new. A list-price cut is the usual way a sale is inflated, so it is scored down and can be filtered out.</p>
+  <p>Refurbished and open-box units are marked, because their cut says less about a new one. Prices change fast: check the store page before you buy.</p>
 </footer>
 
 <script type="module" src="app.js"></script>

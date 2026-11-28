@@ -1,31 +1,27 @@
-// What each card tells a shopper about the discount, and on what the number rests.
-// A cut is only worth believing if the price it is measured against is one the store charged,
-// so list-price cuts, code-dependent cuts and non-new units each say so on the card.
+// Two sentences per card: how strong the cut is, and what the number it is measured against
+// actually was. A cut read against a maker's list price is weaker than one read against a price
+// the store was charging, so that caveat travels with the card instead of hiding in a footnote.
 
 const PHRASE = {
   'list price': "the maker's list price",
   'coupon saving': "the source's coupon saving",
-  'usual price': 'the usual price',
+  'usual price': 'the price the store was charging',
 };
 
 export function verdict(deal) {
   const basis = PHRASE[deal.basis] ?? `the ${deal.basis}`;
-  if (deal.cond !== 'New') {
-    return { label: 'Not new', tone: 'warn', evidence: `${deal.off}% under ${basis}, but not a new unit: weigh it against the new price.` };
-  }
-  if (deal.note) {
-    return { label: 'Code needed', tone: 'warn', evidence: `${deal.off}% under ${basis}; the code can lapse.` };
-  }
-  if (deal.basis === 'list price') {
-    return { label: 'MSRP cut', tone: 'meh', evidence: `${deal.off}% under the maker's list price, which no store was charging.` };
-  }
-  if (deal.off >= 40) {
-    return { label: 'Deep cut', tone: 'good', evidence: `${deal.off}% under ${basis}.` };
-  }
-  if (deal.off >= 25) {
-    return { label: 'Solid cut', tone: 'good', evidence: `${deal.off}% under ${basis}.` };
-  }
-  return { label: 'Thin cut', tone: 'meh', evidence: `${deal.off}% under ${basis}: a routine sale price.` };
+  const strength = deal.off >= 40
+    ? { label: 'Deep cut', tone: 'good' }
+    : deal.off >= 25
+      ? { label: 'Solid cut', tone: 'good' }
+      : { label: 'Thin cut', tone: 'meh' };
+  return { ...strength, evidence: `${deal.off}% under ${basis}.` };
+}
+
+export function caveat(deal) {
+  if (deal.cond !== 'New') return `Not a new unit (${deal.cond.toLowerCase()}): weigh it against the price of a new one.`;
+  if (deal.note) return `${deal.note} at checkout, and a code can lapse.`;
+  return '';
 }
 
 export function saving(deal) {

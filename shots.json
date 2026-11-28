@@ -3,29 +3,29 @@
     "file": "1-deals.jpg",
     "path": "#/",
     "viewport": {
-      "width": 1120,
-      "height": 700
+      "width": 1240,
+      "height": 775
     }
   },
   {
-    "file": "2-filters.jpg",
-    "path": "#minoff=40&sort=save",
+    "file": "2-verdict.jpg",
+    "path": "#verdict=deep&minoff=40&sort=save",
     "viewport": {
-      "width": 1280,
+      "width": 1240,
       "height": 800
     }
   },
   {
     "file": "3-phone.jpg",
-    "path": "#minoff=20",
+    "path": "#minoff=20&sort=score",
     "viewport": {
       "width": 390,
-      "height": 844
+      "height": 1180
     }
   },
   {
     "file": "4-search.jpg",
-    "path": "#q=airpods",
+    "path": "#q=airpods+oled+vacuum&cat=",
     "viewport": {
       "width": 1000,
       "height": 900
