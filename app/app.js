@@ -1,7 +1,7 @@
 // Wires the controls to the deal list: reads the filters, redraws the grid and the totals.
 
 import { deals } from './deals.js';
-import { select, summary, facet } from './filters.js';
+import { select, summary, facet, bestPerCategory } from './filters.js';
 import { card } from './cards.js';
 
 const el = (id) => document.getElementById(id);
@@ -9,6 +9,7 @@ const grid = el('grid');
 const countLine = el('count');
 const empty = el('empty');
 const stats = el('stats');
+const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 
 const state = { q: '', cat: '', store: '', minoff: 0, sort: 'off' };
 
@@ -64,6 +65,30 @@ function paint() {
   paintStats(list);
 }
 
+// Cheapest in each category, drawn once from the whole list; a chip filters to that category by price.
+function paintRail() {
+  const rail = el('rail');
+  const lead = document.createElement('p');
+  lead.className = 'rail-lead';
+  lead.textContent = 'Cheapest in each category';
+  rail.append(lead);
+  for (const deal of bestPerCategory(deals).slice(0, 6)) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'rail-chip';
+    chip.append(document.createTextNode(deal.cat + ' '), Object.assign(document.createElement('strong'), { textContent: money.format(deal.sale) }));
+    chip.addEventListener('click', () => {
+      state.cat = deal.cat;
+      state.sort = 'price';
+      state.minoff = 0;
+      state.q = '';
+      for (const key of ['q', 'cat', 'sort', 'minoff']) el(key).value = String(state[key]);
+      paint();
+    });
+    rail.append(chip);
+  }
+}
+
 fill(el('cat'), facet(deals, 'cat'));
 fill(el('store'), facet(deals, 'store'));
 
@@ -76,6 +101,7 @@ for (const [id, key, parse] of [['q', 'q', String], ['cat', 'cat', String], ['st
   });
 }
 
+paintRail();
 el('lede-count').textContent = String(deals.length);
 el('checked-at').textContent = readWindow;
 paint();

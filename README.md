@@ -17,6 +17,8 @@ static files, and every card links out to the store it names.
   - **Code needed**: the price rests on a coupon code, which can lapse.
   - **Not new**: refurbished or open-box unit, with its condition named.
   - **Deep / solid / thin cut**: measured against a usual price the source prints.
+- A **cheapest-in-each-category rail**: the lowest price on the list for gaming, speakers, software,
+  consoles, headphones, kitchen and more, each chip a button that filters to that category by price.
 - Search, category, store, minimum-discount and sort (biggest discount, most dollars saved, lowest
   price, store) that redraw the grid and the totals as you type.
 - A phone layout at 390 px: one card per row, filters in a two-column grid.
@@ -28,7 +30,7 @@ static files, and every card links out to the store it names.
 | `app/index.html` | the page: header, totals, controls, grid |
 | `app/style.css` | layout, type, card and phone rules |
 | `app/app.js` | reads the controls, redraws the grid and the totals |
-| `app/filters.js` | search, filters, sort and the summary figures (pure functions) |
+| `app/filters.js` | search, filters, sort, the summary figures and the cheapest per category (pure functions) |
 | `app/cards.js` | builds one deal card as DOM nodes, text only |
 | `app/verdict.js` | turns a discount into what a shopper should believe about it |
 | `app/deals.js` | the deals themselves, one record per offer |

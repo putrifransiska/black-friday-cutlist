@@ -22,7 +22,7 @@ body {
   padding: 0 1.25rem 3rem;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 17px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .head, .stats, .controls, main, .foot { max-width: 1180px; margin-inline: auto; }
@@ -67,6 +67,21 @@ input, select {
   border-radius: 8px;
 }
 input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.rail { max-width: 1180px; margin: 0.8rem auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.rail-lead { margin: 0 0.4rem 0 0; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.rail-chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.6rem;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.rail-chip:hover { border-color: var(--ink); }
+.rail-chip strong { margin-left: 0.2rem; color: var(--accent); }
 
 .count { margin: 0.8rem 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
 
@@ -115,6 +130,27 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid 
 
 .foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; max-width: 78ch; }
 
+/* Under 1140 px the card is the point, so the chrome above it shrinks: one line of totals, a
+   single row of controls, and the cheapest-in-category rail stays. */
+@media (max-width: 1140px) {
+  .head { padding: 0.8rem 0 0.6rem; }
+  h1 { font-size: 2.1rem; }
+  .lede { font-size: 0.92rem; margin: 0.25rem 0 0.35rem; }
+  .provenance { font-size: 0.8rem; }
+  .stats { grid-template-columns: repeat(4, 1fr); gap: 0.4rem; padding: 0.5rem 0; }
+  .stat { padding: 0.35rem 0.5rem; }
+  .stat strong { font-size: 0.88rem; }
+  .stat span { display: none; }
+  .controls { gap: 0.45rem; padding: 0.55rem; }
+  .field { font-size: 0.68rem; }
+  .field.grow { flex: 1 1 10rem; }
+  input, select { font-size: 0.9rem; padding: 0.35rem 0.45rem; }
+  .rail { margin-top: 0.55rem; }
+  .rail-lead { font-size: 0.72rem; }
+  .rail-chip { font-size: 0.8rem; padding: 0.2rem 0.5rem; }
+  .count { margin: 0.6rem 0 0.4rem; }
+}
+
 @media (max-width: 620px) {
   body { padding: 0 0.8rem 2rem; }
   h1 { font-size: 1.9rem; }
@@ -124,6 +160,7 @@ input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid 
   .stat strong { font-size: 0.9rem; }
   .stat span { display: none; }
   .controls { position: static; gap: 0.5rem; padding: 0.6rem; }
+  .rail { display: none; }
   .field { flex: 1 1 calc(50% - 0.25rem); }
   .field.grow { flex: 1 1 100%; }
   .grid { grid-template-columns: 1fr; }

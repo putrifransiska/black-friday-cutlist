@@ -42,3 +42,14 @@ export function summary(deals) {
 export function facet(deals, key) {
   return [...new Set(deals.map((d) => d[key]))].sort((a, b) => a.localeCompare(b));
 }
+
+// The cheapest offer in each category, cheapest first: the answer to "what is the least I can
+// pay for a TV / a vacuum / a laptop", which is the question a shopper actually arrives with.
+export function bestPerCategory(deals) {
+  const best = new Map();
+  for (const deal of deals) {
+    const seen = best.get(deal.cat);
+    if (!seen || deal.sale < seen.sale) best.set(deal.cat, deal);
+  }
+  return [...best.values()].sort((a, b) => a.sale - b.sale);
+}
